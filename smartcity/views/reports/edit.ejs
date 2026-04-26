@@ -1,0 +1,106 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<div class="row">
+  <div class="col-8 offset-2">
+    <h3 class="mb-3 mt-3">Edit Your Report</h3>
+    <form
+      method="POST"
+      action="/reports/<%= report._id %>?_method=PUT"
+      class="needs-validation"
+      novalidate
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          name="report[title]"
+          type="text"
+          id="title"
+          class="form-control"
+          value="<%= report.title %>"
+          required
+        />
+        <div class="valid-feedback">Title looks good!</div>
+        <div class="invalid-feedback">Please add a title</div>
+      </div>
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          name="report[description]"
+          id="description"
+          class="form-control"
+          required
+        >
+<%= report.description %></textarea
+        >
+        <div class="valid-feedback">Description looks good!</div>
+        <div class="invalid-feedback">Please enter a short description.</div>
+      </div>
+      <div class="mb-3">
+        <label for="status" class="form-label">Status</label>
+        <input
+          name="report[status]"
+          type="text"
+          value="Pending"
+          readonly
+          id="status"
+          class="form-control"
+        />
+      </div>
+      <div class="mb-3">
+        Original Image<br />
+        <img src="<%= originalImageUrl %>" style="width: 250px;"/>
+      </div>
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload New Image</label>
+        <input
+          type="file"
+          name="report[image]"
+          id="image"
+          class="form-control"
+        />
+      </div>
+      <div class="row">
+        <div class="mb-3 col-md-6">
+          <label for="country" class="form-label">Country</label>
+          <input
+            type="text"
+            value="<%= report.country %>"
+            name="report[country]"
+            id="country"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">Country looks good!</div>
+          <div class="invalid-feedback">Please add a country</div>
+        </div>
+        <div class="mb-3 col-md-6">
+          <label for="state" class="form-label">State</label>
+          <input
+            type="text"
+            value="<%= report.state %>"
+            name="report[state]"
+            id="state"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">State looks good!</div>
+          <div class="invalid-feedback">Please add a state</div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="address" class="form-label">Address</label>
+        <input
+          name="report[address]"
+          type="text"
+          value="<%= report.address %>"
+          id="address"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Address looks good!</div>
+        <div class="invalid-feedback">Please add an address</div>
+      </div>
+      <button class="mt-3 mb-4 btn btn-dark add-btn">Edit</button>
+    </form>
+  </div>
+</div>
